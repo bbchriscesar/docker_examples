@@ -1,0 +1,23 @@
+services:
+  # 'playwright' is just a service name you pick
+  playwright:
+    # 1. Look in the current directory for a Dockerfile to build
+    build: .
+    
+    # This is the "playwright-tests" part of your command
+    image: playwright-tests
+    
+    # This is the "--ipc=host" flag
+    ipc: host
+    
+    # This is the "-v $(pwd):/app" flag
+    # The dot (.) represents your current directory (pwd)
+    volumes:
+      - .:/app
+    
+    # This tells docker to run in interactive mode (the -it flags)
+    stdin_open: true
+    tty: true
+
+    # The command to execute inside the container
+    command: npx playwright test
