@@ -17,7 +17,7 @@ jobs:
         # We don't need -it here since there is no user interaction
         run: |
           docker compose build
-          docker compose run playwright npx playwright test
+          docker compose up --exit-code-from playwright
 
       - name: Upload Report
         if: always()
